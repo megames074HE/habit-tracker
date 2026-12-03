@@ -1,0 +1,22 @@
+@startuml classes_models
+set namespaceSeparator none
+class "Habits" as modules.Habits {
+  _count : int
+  _name
+  __init__(name, count)
+  add_count(add_count)
+  get_count()
+  get_name()
+  return_habit_dict()
+  set_count(new_count)
+  set_name(new_name)
+}
+class "HabitsManager" as modules.HabitsManager {
+  _habits : list
+  _json_file : str
+  __init__(filename)
+  load_habits()
+  new_habit(habit)
+  save_habits()
+}
+@enduml

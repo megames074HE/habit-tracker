@@ -41,6 +41,9 @@ class HabitsManager:
         self._habits.append(habit)
         self.save_habits()
 
+    def get_habits(self): 
+        return self._habits
+
     def save_habits(self):
         with open(self._json_file, "w", encoding="utf-8") as file:
             data = [habit.return_habit_dict() for habit in self._habits]
