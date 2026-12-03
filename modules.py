@@ -37,9 +37,16 @@ class HabitsManager:
         self._habits = []
         self.load_habits()
 
+    def create_new_habit(self, name, count=0):
+        self._created_habit = Habits(name, count)
+        self.new_habit(self._created_habit)
+
+    def remove_habit(self, index):
+        self._habits.pop(index-1)
+
     def new_habit(self, habit):
         self._habits.append(habit)
-        self.save_habits()
+        
 
     def get_habits(self): 
         return self._habits
@@ -55,6 +62,8 @@ class HabitsManager:
             return
 
         with open(self._json_file, "r", encoding="utf-8") as file: 
-            data = json.load(file)
-            self._habits = [Habits(item["name"], item["count"]) for item in data]
-        
+            try:
+                data = json.load(file)
+                self._habits = [Habits(item["name"], item["count"]) for item in data]
+            except json.decoder.JSONDecodeError:
+                self._habits = []
