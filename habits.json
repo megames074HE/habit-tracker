@@ -1,13 +1,15 @@
 [
     {
         "name": "test",
-        "count": 0,
-        "type": "regular"
+        "count": 10,
+        "type": "limit",
+        "limit": 12
     },
     {
-        "name": "test_limit",
-        "count": 0,
-        "type": "limit",
-        "limit": 10
+        "name": "testgoalchange",
+        "count": 10,
+        "type": "goal",
+        "goal": 67,
+        "deadline": "no"
     }
 ]

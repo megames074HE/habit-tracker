@@ -20,7 +20,9 @@ while True:
             i += 1
 
             if isinstance(habit, LimitHabit):
-                print(f"\n{i}: Habit Name: {habit.get_name()}, Times done: {habit.get_count()}, Limit: {habit.get_limit()}, Limit reached: {habit.limit_reached()}")
+                print(f"\n{i}: Habit Name: {habit.get_name()}, Times done: {habit.get_count()}, Limit reached: {habit.limit_reached()}")
+            elif isinstance(habit, Goalhabit):
+                print(f"\n{i}: Habit Name: {habit.get_name()}, Times done: {habit.get_count()}, goal reached: {habit.goal_reached()}, goal deadline: {habit.get_goal_deadline()}")
             else:
                 print(f"\n{i}: Habit Name: {habit.get_name()}, Times done: {habit.get_count()}")
 
@@ -31,10 +33,22 @@ while True:
         habit_action = input("[Change Habit: C] [Add Count by 1: P] [Set Custom Count: X] [Remove Habit: D] [Nothing: ENTER]: ")
         
         if habit_action.lower() == "c":
-            new_habit_name = input("\nEnter New Habit Name: ")
-            new_habit_count = int(input("Enter New Habit Count: "))
+            new_habit_name = input("\nEnter New Habit Name [ENTER TO KEEP THE SAME VALUE]: ")  or selected_habit.get_name()
+            new_habit_count = int(input("Enter New Habit Count [ENTER TO KEEP THE SAME VALUE]: ") or selected_habit.get_count().rsplit("/",1)[0])
+
+            if isinstance(selected_habit, LimitHabit):
+                new_limit = input("Enter new habit limit [ENTER TO KEEP THE SAME VALUE]: ") or selected_habit.get_limit()
+                selected_habit.set_limit(int(new_limit))
+
+            if isinstance(selected_habit, Goalhabit):
+                new_goal = input("Enter new habit goal [ENTER TO KEEP THE SAME VALUE]: ") or selected_habit.get_goal()
+
+                new_goal_deadline = input("Enter new habit goal deadline [ENTER TO KEEP THE SAME VALUE]: ") or selected_habit.get_goal_deadline()
+                selected_habit.set_goal(int(new_goal))
+                selected_habit.set_goal_deadline(new_goal_deadline)
+
             selected_habit.set_name(new_habit_name)
-            selected_habit.set_count(new_habit_count)
+            selected_habit.set_count(int(new_habit_count))
 
         elif habit_action.lower() == "p":
 
@@ -54,8 +68,10 @@ while True:
     elif choice.lower() == "n": 
         new_habit_name = input("Enter new habit name: ")
         new_habit_limit = input("Enter new habit limit [TO SKIP PRESS ENTER]: ").strip() or None
+        new_habit_goal = input("Enter new habit goal [TO SKIP PRESS ENTER]: ").strip() or None
+        new_habit_deadline = input("Enter new habit goal deadline [TO SKIP PRESS ENTER]: ") if new_habit_goal else None
 
-        habitManager.create_new_habit(new_habit_name, 0, new_habit_limit)
+        habitManager.create_new_habit(new_habit_name, 0, new_habit_limit, new_habit_goal, new_habit_deadline)
 
         print("Habit created!")
 

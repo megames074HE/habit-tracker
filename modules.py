@@ -55,6 +55,9 @@ class LimitHabit(Habits):
         super().add_count(add_count)
         self._limit_reached = self._count >= self._limit
 
+    def get_count(self):
+        return f"{self._count}/{self._limit}"
+
     def return_habit_dict(self):
         return {
             "name": self._name,
@@ -63,6 +66,49 @@ class LimitHabit(Habits):
             "limit": self._limit
         }
 
+class Goalhabit(Habits):
+    def __init__(self, name, goal, goal_deadline,count=0):
+        super().__init__(name, count)
+        self._goal = goal
+        self._goal_deadline = goal_deadline
+        self._goal_reached = count >= goal
+
+    def get_goal(self):
+        return self._goal
+
+    def get_goal_deadline(self):
+        return self._goal_deadline
+
+    def set_goal(self, new_goal):
+        if new_goal:
+            self._goal = new_goal
+
+    def set_count(self, new_count):
+        super().set_count(new_count)
+        self._goal_reached = self._count >= self._goal
+
+    def add_count(self, add_count):
+        super().add_count(add_count)
+        self._goal_reached = self._count >= self._goal
+
+    def goal_reached(self):
+        return self._goal_reached
+
+    def set_goal_deadline(self, new_goal_deadline):
+        if new_goal_deadline:
+            self._goal_deadline = new_goal_deadline
+
+    def get_count(self):
+        return f"{self._count}/{self._goal}"
+
+    def return_habit_dict(self):
+        return {
+            "name": self._name,
+            "count": self._count,
+            "type": "goal",
+            "goal": self._goal,
+            "deadline": self._goal_deadline
+        }
 
 class HabitsManager:
 
@@ -71,9 +117,11 @@ class HabitsManager:
         self._habits = []
         self.load_habits()
 
-    def create_new_habit(self, name, count=0, limit=None):
+    def create_new_habit(self, name, count=0, limit=None, goal=None, goal_deadline=None):
         if limit is not None:
             created_habit = LimitHabit(name, int(limit), count)
+        elif goal is not None:
+            created_habit = Goalhabit(name, int(goal), goal_deadline ,count)
         else:
             created_habit = Habits(name, count)
 
@@ -105,7 +153,8 @@ class HabitsManager:
                 for item in data:
                     if item["type"] == "limit":
                         habit = LimitHabit(item["name"], item["limit"], item["count"])
-
+                    elif item["type"] == "goal":
+                        habit = Goalhabit(item["name"], item["goal"], item["deadline"], item["count"])
                     else:
                         habit = Habits(item["name"], item["count"])
 
