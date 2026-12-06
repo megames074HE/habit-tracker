@@ -1,5 +1,20 @@
 @startuml classes_models
 set namespaceSeparator none
+class "Goalhabit" as modules.Goalhabit {
+  _goal
+  _goal_deadline
+  _goal_reached
+  __init__(name, goal, goal_deadline, count)
+  add_count(add_count)
+  get_count()
+  get_goal()
+  get_goal_deadline()
+  goal_reached()
+  return_habit_dict()
+  set_count(new_count)
+  set_goal(new_goal)
+  set_goal_deadline(new_goal_deadline)
+}
 class "Habits" as modules.Habits {
   _count : int
   _name
@@ -15,8 +30,25 @@ class "HabitsManager" as modules.HabitsManager {
   _habits : list
   _json_file : str
   __init__(filename)
+  create_new_habit(name, count, limit, goal, goal_deadline)
+  get_habits()
   load_habits()
   new_habit(habit)
+  remove_habit(index)
   save_habits()
 }
+class "LimitHabit" as modules.LimitHabit {
+  _limit
+  _limit_reached
+  __init__(name, limit, count)
+  add_count(add_count)
+  get_count()
+  get_limit()
+  limit_reached()
+  return_habit_dict()
+  set_count(new_count)
+  set_limit(new_limit)
+}
+modules.Goalhabit --|> modules.Habits
+modules.LimitHabit --|> modules.Habits
 @enduml
