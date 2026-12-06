@@ -1,1 +1,13 @@
-[]
+[
+    {
+        "name": "test",
+        "count": 0,
+        "type": "regular"
+    },
+    {
+        "name": "test_limit",
+        "count": 0,
+        "type": "limit",
+        "limit": 10
+    }
+]

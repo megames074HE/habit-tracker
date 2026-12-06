@@ -27,8 +27,42 @@ class Habits:
     def return_habit_dict(self):
         return {
             "name": self._name,
-            "count": self._count
+            "count": self._count,
+            "type": "regular"
         }
+
+class LimitHabit(Habits):
+    def __init__(self, name, limit, count=0):
+        super().__init__(name, count)
+        self._limit = limit
+        self._limit_reached = count >= limit
+
+    def get_limit(self):
+        return self._limit
+
+    def set_limit(self, new_limit):
+        if new_limit:
+            self._limit = new_limit
+
+    def limit_reached(self):
+        return self._limit_reached
+
+    def set_count(self, new_count):
+        super().set_count(new_count)
+        self._limit_reached = self._count >= self._limit
+
+    def add_count(self, add_count):
+        super().add_count(add_count)
+        self._limit_reached = self._count >= self._limit
+
+    def return_habit_dict(self):
+        return {
+            "name": self._name,
+            "count": self._count,
+            "type": "limit",
+            "limit": self._limit
+        }
+
 
 class HabitsManager:
 
@@ -37,16 +71,19 @@ class HabitsManager:
         self._habits = []
         self.load_habits()
 
-    def create_new_habit(self, name, count=0):
-        self._created_habit = Habits(name, count)
-        self.new_habit(self._created_habit)
+    def create_new_habit(self, name, count=0, limit=None):
+        if limit is not None:
+            created_habit = LimitHabit(name, int(limit), count)
+        else:
+            created_habit = Habits(name, count)
+
+        self.new_habit(created_habit)
 
     def remove_habit(self, index):
         self._habits.pop(index-1)
 
     def new_habit(self, habit):
         self._habits.append(habit)
-        
 
     def get_habits(self): 
         return self._habits
@@ -64,6 +101,15 @@ class HabitsManager:
         with open(self._json_file, "r", encoding="utf-8") as file: 
             try:
                 data = json.load(file)
-                self._habits = [Habits(item["name"], item["count"]) for item in data]
+
+                for item in data:
+                    if item["type"] == "limit":
+                        habit = LimitHabit(item["name"], item["limit"], item["count"])
+
+                    else:
+                        habit = Habits(item["name"], item["count"])
+
+                    self._habits.append(habit)
+
             except json.decoder.JSONDecodeError:
                 self._habits = []
